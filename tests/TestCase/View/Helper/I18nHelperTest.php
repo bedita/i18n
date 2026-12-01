@@ -20,11 +20,13 @@ use Cake\Http\ServerRequestFactory;
 use Cake\Routing\Router;
 use Cake\TestSuite\TestCase;
 use Cake\View\View;
+use PHPUnit\Framework\Attributes\CoversClass;
 use PHPUnit\Framework\Attributes\DataProvider;
 
 /**
- * Test class for I18nHelper
+ * {@see \BEdita\I18n\View\Helper\I18nHelper} Test Case
  */
+#[CoversClass(I18nHelper::class)]
 class I18nHelperTest extends TestCase
 {
     /**
@@ -189,8 +191,7 @@ class I18nHelperTest extends TestCase
     {
         if (!empty($server)) {
             $request = ServerRequestFactory::fromGlobals($server);
-            $method = method_exists(Router::class, 'setRequest') ? 'setRequest' : 'pushRequest';
-            Router::$method($request);
+            Router::setRequest($request);
         }
 
         static::assertEquals($expected, $this->I18n->changeUrlLang($lang, $switchUrl));
@@ -514,8 +515,7 @@ class I18nHelperTest extends TestCase
     public function testMetaHreflang(string $expected, array $server): void
     {
         $request = ServerRequestFactory::fromGlobals($server);
-        $method = method_exists(Router::class, 'setRequest') ? 'setRequest' : 'pushRequest';
-        Router::$method($request);
+        Router::setRequest($request);
 
         $meta = $this->I18n->metaHreflang();
         static::assertEquals($expected, $meta);

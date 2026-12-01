@@ -4,11 +4,13 @@ declare(strict_types=1);
 namespace BEdita\I18n\Test\Filesystem;
 
 use BEdita\I18n\Filesystem\File;
+use PHPUnit\Framework\Attributes\CoversClass;
 use PHPUnit\Framework\TestCase;
 
 /**
- * Test class for File
+ * {@see \BEdita\I18n\Filesystem\File} Test Case
  */
+#[CoversClass(File::class)]
 class FileTest extends TestCase
 {
     /**

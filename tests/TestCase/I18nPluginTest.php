@@ -14,17 +14,18 @@ declare(strict_types=1);
  */
 namespace BEdita\I18n\Test\TestCase;
 
-use ArrayIterator;
+use BEdita\I18n\I18nPlugin;
 use BEdita\I18n\Middleware\I18nMiddleware;
 use BEdita\I18n\Test\App\Application;
 use Cake\Http\MiddlewareQueue;
 use Cake\Routing\Middleware\RoutingMiddleware;
 use Cake\TestSuite\TestCase;
-use Iterator;
+use PHPUnit\Framework\Attributes\CoversClass;
 
 /**
- * Test class for I18nPlugin
+ * {@see \BEdita\I18n\I18nPlugin} Test Case
  */
+#[CoversClass(I18nPlugin::class)]
 class I18nPluginTest extends TestCase
 {
     /**
@@ -37,9 +38,10 @@ class I18nPluginTest extends TestCase
         $app = new Application(CONFIG);
         $app->bootstrap();
         $queue = $app->middleware(new MiddlewareQueue());
-        if (!($queue instanceof Iterator)) {
-            $queue = new ArrayIterator(array_map([$queue, 'get'], range(0, count($queue) - 1)));
-        }
+        // commented as $queue is always an instance of MiddlewareQueue, so Iterator
+        // if (!($queue instanceof Iterator)) {
+        //     $queue = new ArrayIterator(array_map([$queue, 'get'], range(0, count($queue) - 1)));
+        // }
         static::assertInstanceOfTuple([I18nMiddleware::class, RoutingMiddleware::class], $queue);
     }
 

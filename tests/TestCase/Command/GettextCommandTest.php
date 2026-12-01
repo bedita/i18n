@@ -7,10 +7,12 @@ use BEdita\I18n\Command\GettextCommand;
 use Cake\Console\TestSuite\ConsoleIntegrationTestTrait;
 use Cake\Core\Configure;
 use Cake\TestSuite\TestCase;
+use PHPUnit\Framework\Attributes\CoversClass;
 
 /**
- * GettextCommand
+ * {@see \BEdita\I18n\Command\GettextCommand} Test Case
  */
+#[CoversClass(GettextCommand::class)]
 class GettextCommandTest extends TestCase
 {
     use ConsoleIntegrationTestTrait;

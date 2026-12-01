@@ -18,11 +18,13 @@ use BEdita\I18n\Core\I18nTrait;
 use BEdita\I18n\Routing\Route\I18nRoute;
 use Cake\Core\Configure;
 use Cake\TestSuite\TestCase;
+use PHPUnit\Framework\Attributes\CoversClass;
 use PHPUnit\Framework\Attributes\DataProvider;
 
 /**
- * Test class for I18nRoute
+ * {@see \BEdita\I18n\Routing\Route\I18nRoute} Test Case
  */
+#[CoversClass(I18nRoute::class)]
 class I18nRouteTest extends TestCase
 {
     use I18nTrait;

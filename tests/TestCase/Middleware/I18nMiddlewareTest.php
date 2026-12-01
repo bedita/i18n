@@ -26,14 +26,16 @@ use Cake\TestSuite\TestCase;
 use Cake\Utility\Hash;
 use Exception;
 use LogicException;
+use PHPUnit\Framework\Attributes\CoversClass;
 use PHPUnit\Framework\Attributes\DataProvider;
 use Psr\Http\Message\ResponseInterface;
 use Psr\Http\Message\ServerRequestInterface;
 use Psr\Http\Server\RequestHandlerInterface;
 
 /**
- * Test class for I18nMiddleware
+ * {@see \BEdita\I18n\Middleware\I18nMiddleware} Test Case
  */
+#[CoversClass(I18nMiddleware::class)]
 class I18nMiddlewareTest extends TestCase
 {
     /**

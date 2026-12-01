@@ -4,12 +4,14 @@ declare(strict_types=1);
 namespace BEdita\I18n\Test\Filesystem;
 
 use BEdita\I18n\Filesystem\Paths;
+use PHPUnit\Framework\Attributes\CoversClass;
 use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
 
 /**
- * Test class for Paths
+ * {@see \BEdita\I18n\Filesystem\Paths} Test Case
  */
+#[CoversClass(Paths::class)]
 class PathsTest extends TestCase
 {
     /**

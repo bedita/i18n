@@ -90,7 +90,7 @@ class Ttag
         try {
             // Path to the resources directory defined in cakephp app config/paths.php
             // Do not add RESOURCES path when it's a plugin
-            $useResources = empty($plugin) && defined('RESOURCES') && file_exists(RESOURCES);
+            $useResources = $plugin === null && defined('RESOURCES') && file_exists(RESOURCES);
             $appDir = $useResources ? sprintf('%s %s', $appDir, RESOURCES) : $appDir;// @phpstan-ignore-line
 
             $defaultJs = sprintf('%s/default-js.pot', $localePath);
@@ -100,7 +100,7 @@ class Ttag
             }
 
             // merge default-js.pot and <plugin>.pot|default.pot
-            $potFile = !empty($plugin) && is_string($plugin) ? sprintf('%s.pot', $plugin) : 'default.pot';
+            $potFile = $plugin !== null ? sprintf('%s.pot', $plugin) : 'default.pot';
             $default = sprintf('%s/%s', $localePath, $potFile);
             exec(sprintf('msgcat --use-first %s %s -o %s', $default, $defaultJs, $default));
 

@@ -17,11 +17,13 @@ namespace BEdita\I18n\Test\Core;
 use BEdita\I18n\Core\I18nTrait;
 use Cake\Core\Configure;
 use Cake\TestSuite\TestCase;
+use PHPUnit\Framework\Attributes\CoversTrait;
 use PHPUnit\Framework\Attributes\DataProvider;
 
 /**
- * Test class for I18nTrait
+ * {@see \BEdita\I18n\Core\I18nTrait} Test Case
  */
+#[CoversTrait(I18nTrait::class)]
 class I18nTraitTest extends TestCase
 {
     use I18nTrait;
