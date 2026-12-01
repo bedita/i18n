@@ -4,11 +4,13 @@ declare(strict_types=1);
 namespace BEdita\I18n\Test\Filesystem;
 
 use BEdita\I18n\Filesystem\Ttag;
+use PHPUnit\Framework\Attributes\CoversClass;
 use PHPUnit\Framework\TestCase;
 
 /**
- * Test class for Ttag
+ * {@see \BEdita\I18n\Filesystem\Ttag} Test Case
  */
+#[CoversClass(Ttag::class)]
 class TtagTest extends TestCase
 {
     /**
@@ -23,12 +25,10 @@ class TtagTest extends TestCase
         $localePath = $testDir;
         $plugin = null;
         $actual = Ttag::extract($locales, $localePath, $plugin);
-        static::assertIsArray($actual);
         static::assertArrayHasKey('extracted', $actual);
         static::assertArrayHasKey('info', $actual);
 
         $actual = Ttag::extract($locales, $localePath, 'Dummy');
-        static::assertIsArray($actual);
         static::assertArrayHasKey('extracted', $actual);
         static::assertArrayHasKey('info', $actual);
     }

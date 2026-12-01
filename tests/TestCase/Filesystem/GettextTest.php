@@ -4,11 +4,13 @@ declare(strict_types=1);
 namespace BEdita\I18n\Test\Filesystem;
 
 use BEdita\I18n\Filesystem\Gettext;
+use PHPUnit\Framework\Attributes\CoversClass;
 use PHPUnit\Framework\TestCase;
 
 /**
- * Test class for Gettext
+ * {@see \BEdita\I18n\Filesystem\Gettext} Test Case
  */
+#[CoversClass(Gettext::class)]
 class GettextTest extends TestCase
 {
     public const LOCALE_PATH = APP . 'Locale';
